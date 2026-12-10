@@ -1,11 +1,10 @@
 {
-  "attribution": { "commit": "", "pr": "" },
+  "attribution": false,
   "permissions": { "defaultMode": "bypassPermissions" },
   "skipDangerousModePermissionPrompt": true,
   "tui": "fullscreen",
   "theme": "auto",
   "autoCompactWindow": 500000,
   "agentPushNotifEnabled": false,
-  "autoMemoryEnabled": false,
-  "autoDreamEnabled": false
+  "autoMemoryEnabled": false
 }
