@@ -1,14 +1,10 @@
 {
-  "permissions": {
-    "defaultMode": "bypassPermissions"
-  },
-  "tui": "fullscreen",
+  "attribution": { "commit": "", "pr": "" },
+  "permissions": { "defaultMode": "bypassPermissions" },
   "skipDangerousModePermissionPrompt": true,
+  "tui": "fullscreen",
   "theme": "auto",
-  "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  }
+  "agentPushNotifEnabled": false,
+  "autoMemoryEnabled": false,
+  "autoDreamEnabled": false
 }
