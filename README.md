@@ -9,12 +9,6 @@ irm https://claude.ai/install.ps1 | iex
 ~\.local\bin\claude.exe
 ```
 
-Codex:
-
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
-```
-
 Setup (full paths, PATH is stale until a new terminal):
 
 ```powershell
