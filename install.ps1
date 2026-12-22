@@ -134,10 +134,13 @@ foreach ($source in $links.Keys) {
     $target = Join-Path $repo $source
     $path = $links[$source]
     $item = Get-Item $path -Force -ErrorAction SilentlyContinue
-    if ($item -and $item.LinkType -eq 'SymbolicLink' -and $item.Target -eq $target) { continue }
-    if ($item) { Move-Item $path "$path.bak" -Force }
+    if ($item -and $item.LinkType -eq 'HardLink' -and ($item.Target -contains $target)) { continue }
+    if ($item) {
+        if ($item.LinkType -eq 'SymbolicLink') { Remove-Item $path -Force }
+        else { Move-Item $path "$path.bak" -Force }
+    }
     New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
-    New-Item -ItemType SymbolicLink -Path $path -Target $target | Out-Null
+    New-Item -ItemType HardLink -Path $path -Target $target | Out-Null
 }
 
 # Copied, not linked: Windows Terminal rewrites the file and would replace a symlink.
