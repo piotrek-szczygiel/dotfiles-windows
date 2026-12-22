@@ -1,0 +1,18 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[tui]
+alternate_screen = "always"
+screen_reader_detection_done = true
+
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false
+
+[windows]
+sandbox = "unelevated"

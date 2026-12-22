@@ -1,9 +1,21 @@
-# Forgejo SSH runs on a non-default port.
+Include ~/.ssh/config.local
+
 Host git.szczygiel.dev
     Port 22222
 
-# Git hosting: local per-machine key.
 Host github.com git.szczygiel.dev
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    IdentityAgent none
+
+Host hp-server
+    HostName 100.64.0.1
+
+Host cachy-os
+    HostName 100.64.0.2
+
+Host hp-server 100.64.0.1 192.168.100.100 cachy-os 100.64.0.2 192.168.100.125
+    User piotr
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
     IdentityAgent none

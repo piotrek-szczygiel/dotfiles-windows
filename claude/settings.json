@@ -1,10 +1,16 @@
 {
-  "attribution": false,
-  "permissions": { "defaultMode": "bypassPermissions" },
-  "skipDangerousModePermissionPrompt": true,
+  "enableArtifact": false,
+  "deniedMcpServers": [{ "serverName": "claude-artifacts" }],
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": { "defaultMode": "auto" },
+  "skipAutoPermissionPrompt": true,
   "tui": "fullscreen",
   "theme": "auto",
-  "autoCompactWindow": 500000,
+  "autoCompactWindow": 400000,
   "agentPushNotifEnabled": false,
   "autoMemoryEnabled": false
 }
