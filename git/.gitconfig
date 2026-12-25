@@ -4,7 +4,6 @@
 
 [core]
     autocrlf = input
-    sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
     longpaths = true
     symlinks = true
 
