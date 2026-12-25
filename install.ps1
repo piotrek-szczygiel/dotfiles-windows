@@ -38,10 +38,24 @@ $machine = @(
     # Bing in Start search.
     @('HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer', 'DisableSearchBoxSuggestions', 1)
 )
+$elevated = @()
 $pending = @(Get-Pending $machine)
 if ($pending) {
-    $elevated = "function Set-Registry {${function:Set-Registry}}`n" + (($pending | ForEach-Object { "Set-Registry '$($_[0])' '$($_[1])' $($_[2])" }) -join "`n")
-    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($elevated))
+    $elevated += "function Set-Registry {${function:Set-Registry}}"
+    $elevated += $pending | ForEach-Object { "Set-Registry '$($_[0])' '$($_[1])' $($_[2])" }
+}
+
+# Windows' own ssh client can hang on exit, also under git. Git's goes before it but after System32, which keeps find and sort.
+$environment = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+$gitTools = "$env:ProgramFiles\Git\usr\bin"
+$machinePath = (Get-Item $environment).GetValue('Path', '', 'DoNotExpandEnvironmentNames') -split ';' | Where-Object { $_ }
+if ($gitTools -notin $machinePath) {
+    $machinePath = $machinePath | ForEach-Object { if ($_ -match 'System32\\OpenSSH') { $gitTools }; $_ }
+    $elevated += "Set-ItemProperty '$environment' Path '$($machinePath -join ';')' -Type ExpandString"
+}
+
+if ($elevated) {
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($elevated -join "`n"))
     Start-Process pwsh -Verb RunAs -Wait -ArgumentList '-NoProfile', '-EncodedCommand', $encoded
 }
 
