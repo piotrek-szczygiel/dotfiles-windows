@@ -1,5 +1,7 @@
 {
   "enableArtifact": false,
+  "disableClaudeAiConnectors": true,
+  "syncClaudeAiSkills": false,
   "deniedMcpServers": [{ "serverName": "claude-artifacts" }],
   "attribution": {
     "commit": "",
